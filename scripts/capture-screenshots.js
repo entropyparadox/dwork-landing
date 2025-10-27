@@ -74,13 +74,37 @@ async function captureScreenshots() {
       fullPage: true
     });
 
-    // 네비게이션 메뉴 찾기 및 각 페이지 캡처
+    // 추가 스크린샷을 위해 페이지 내에서 다양한 요소 캡처
+    console.log('📸 추가 세부 화면 캡처...');
+
+    // 다양한 화면 요소 캡처
+    const detailScreenshots = [
+      { name: '일정 카드 클로즈업', selector: '.schedule-card, [class*="schedule"], [class*="calendar"]', filename: '02-schedule-detail.png' },
+      { name: '학습 계획 섹션', selector: '[class*="plan"], [class*="study"]', filename: '03-study-plan.png' },
+      { name: '진행 상황', selector: '[class*="progress"], [class*="status"]', filename: '04-progress.png' }
+    ];
+
+    for (const detail of detailScreenshots) {
+      try {
+        const element = await page.locator(detail.selector).first();
+        if (await element.isVisible({ timeout: 2000 })) {
+          await element.screenshot({
+            path: path.join(screenshotsDir, detail.filename)
+          });
+          console.log(`✅ ${detail.name} 캡처 완료`);
+        }
+      } catch (e) {
+        console.log(`⚠️  ${detail.name} 캡처 실패:`, e.message);
+      }
+    }
+
+    // 네비게이션 메뉴 찾기 및 각 페이지 캡처 (다양한 선택자 시도)
     const pages = [
-      { name: '스터디로그', selectors: ['a:has-text("스터디로그")', '[href*="study"]', 'nav a:nth-child(1)'], filename: '02-studylog.png' },
-      { name: '팀', selectors: ['a:has-text("팀")', '[href*="team"]', 'nav a:nth-child(2)'], filename: '03-team.png' },
-      { name: '게임', selectors: ['a:has-text("게임")', '[href*="game"]', 'nav a:nth-child(3)'], filename: '04-game.png' },
-      { name: '리포트', selectors: ['a:has-text("리포트")', '[href*="report"]', 'nav a:nth-child(4)'], filename: '05-report.png' },
-      { name: '프로필', selectors: ['a:has-text("프로필")', '[href*="profile"]', 'nav a:nth-child(5)'], filename: '06-profile.png' }
+      { name: '스터디로그', selectors: ['text=스터디로그', 'a:has-text("스터디로그")', '[href*="study"]', '[href*="log"]', 'nav a:nth-of-type(1)', 'nav >> text=/스터디/'], filename: '05-studylog.png' },
+      { name: '팀', selectors: ['text=팀', 'a:has-text("팀")', '[href*="team"]', '[href*="group"]', 'nav a:nth-of-type(2)', 'nav >> text=/팀/'], filename: '06-team.png' },
+      { name: '게임', selectors: ['text=게임', 'a:has-text("게임")', '[href*="game"]', '[href*="play"]', 'nav a:nth-of-type(3)', 'nav >> text=/게임/'], filename: '07-game.png' },
+      { name: '리포트', selectors: ['text=리포트', 'a:has-text("리포트")', '[href*="report"]', '[href*="analytics"]', 'nav a:nth-of-type(4)', 'nav >> text=/리포트/'], filename: '08-report.png' },
+      { name: '프로필', selectors: ['text=프로필', 'a:has-text("프로필")', '[href*="profile"]', '[href*="user"]', '[href*="mypage"]', 'nav a:nth-of-type(5)', 'nav >> text=/프로필/'], filename: '09-profile.png' }
     ];
 
     for (const pageInfo of pages) {
