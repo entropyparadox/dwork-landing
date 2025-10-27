@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:dwork-git-feat-demo-martian-dev.vercel.app)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
