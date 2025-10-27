@@ -449,6 +449,65 @@ if ('PerformanceObserver' in window) {
 }
 
 // ========================================
+// Hero Carousel Auto-Slide
+// ========================================
+const carousel = {
+    currentSlide: 0,
+    slides: document.querySelectorAll('.carousel-slide'),
+    dots: document.querySelectorAll('.carousel-dots .dot'),
+    interval: null,
+
+    init() {
+        if (this.slides.length === 0) return;
+
+        // Dot click handlers
+        this.dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                this.goToSlide(index);
+                this.resetInterval();
+            });
+        });
+
+        // Start auto-slide
+        this.startAutoSlide();
+    },
+
+    goToSlide(index) {
+        // Remove active class from current slide
+        this.slides[this.currentSlide].classList.remove('active');
+        this.dots[this.currentSlide].classList.remove('active');
+
+        // Set new slide as active
+        this.currentSlide = index;
+        this.slides[this.currentSlide].classList.add('active');
+        this.dots[this.currentSlide].classList.add('active');
+    },
+
+    nextSlide() {
+        const next = (this.currentSlide + 1) % this.slides.length;
+        this.goToSlide(next);
+    },
+
+    startAutoSlide() {
+        this.interval = setInterval(() => {
+            this.nextSlide();
+        }, 3000); // Change slide every 3 seconds
+    },
+
+    resetInterval() {
+        clearInterval(this.interval);
+        this.startAutoSlide();
+    }
+};
+
+// Initialize carousel when DOM is loaded
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => carousel.init());
+} else {
+    carousel.init();
+}
+
+// ========================================
 // Service Worker Registration (Optional)
 // ========================================
 if ('serviceWorker' in navigator) {
