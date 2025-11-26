@@ -1,10 +1,10 @@
-# D.WORK 랜딩페이지
+# LBRN :엘브레인 랜딩페이지
 
-D.WORK AI 학습 컨설턴트를 위한 고품질 랜딩페이지입니다.
+LBRN :엘브레인 AI 학습 컨설턴트를 위한 고품질 랜딩페이지입니다.
 
 ## 🎯 프로젝트 개요
 
-D.WORK는 AI 기반 학습 관리 플랫폼으로, 개인 학습자들이 체계적으로 학습을 관리하고 데이터 기반으로 성장할 수 있도록 돕는 서비스입니다.
+LBRN :엘브레인은 AI 기반 학습 관리 플랫폼으로, 개인 학습자들이 체계적으로 학습을 관리하고 데이터 기반으로 성장할 수 있도록 돕는 서비스입니다.
 
 **슬로건**: "모든 노력은 데이터로 증명되고, 모든 데이터는 성장 전략이 됩니다"
 
@@ -20,7 +20,7 @@ D.WORK는 AI 기반 학습 관리 플랫폼으로, 개인 학습자들이 체계
 ## 📁 프로젝트 구조
 
 ```
-dework/
+lbrn/
 ├── landing-page/
 │   ├── index.html          # 메인 HTML 파일
 │   ├── styles.css          # 스타일시트
@@ -132,12 +132,12 @@ npx http-server landing-page -p 8000
 
 ## 🔗 링크
 
-- [D.WORK 데모 사이트](https://dwork-git-feat-demo-martian-dev.vercel.app/)
+- [LBRN :엘브레인 데모 사이트](https://dwork-git-feat-demo-martian-dev.vercel.app/)
 - [랜딩페이지 로컬](./landing-page/index.html)
 
 ## 📝 라이선스
 
-이 프로젝트는 D.WORK의 마케팅 자료로 제작되었습니다.
+이 프로젝트는 LBRN :엘브레인의 마케팅 자료로 제작되었습니다.
 
 ## 🤝 기여
 
@@ -145,4 +145,4 @@ npx http-server landing-page -p 8000
 
 ---
 
-**Made with ❤️ for D.WORK**
+**Made with ❤️ for LBRN :엘브레인**

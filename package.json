@@ -1,7 +1,7 @@
 {
-  "name": "dwork-landing-page",
+  "name": "lbrn-landing-page",
   "version": "1.0.0",
-  "description": "D.WORK AI 학습 컨설턴트 랜딩페이지",
+  "description": "LBRN :엘브레인 AI 학습 컨설턴트 랜딩페이지",
   "scripts": {
     "capture": "node scripts/capture-screenshots.js"
   },

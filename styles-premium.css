@@ -1203,6 +1203,16 @@ section {
     color: var(--gray-500);
 }
 
+.company-info {
+    margin-top: var(--space-md);
+    font-size: var(--font-sm);
+    line-height: 1.6;
+}
+
+.company-info p {
+    margin: 0.25rem 0;
+}
+
 /* ========================================
    Responsive Design - Premium
    ======================================== */

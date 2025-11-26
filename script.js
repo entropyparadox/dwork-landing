@@ -421,7 +421,7 @@ document.addEventListener('DOMContentLoaded', () => {
     `;
     document.head.appendChild(mobileMenuStyle);
 
-    console.log('🎉 D.WORK Landing Page Initialized!');
+    console.log('🎉 LBRN :엘브레인 Landing Page Initialized!');
 });
 
 // ========================================
